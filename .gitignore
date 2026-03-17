@@ -1,0 +1,5 @@
+/turnscale
+*.db
+*.db-wal
+*.db-shm
+gateway.yaml

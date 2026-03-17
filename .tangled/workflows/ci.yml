@@ -1,0 +1,23 @@
+when:
+  - event: ["push", "pull_request"]
+    branch: main
+
+engine: nixery
+
+dependencies:
+  nixpkgs:
+    - go
+    - gcc
+
+environment:
+  CGO_ENABLED: 1
+
+steps:
+  - name: build
+    command: go build ./...
+
+  - name: test
+    command: go test -race -count=1 ./...
+
+  - name: vet
+    command: go vet ./...
